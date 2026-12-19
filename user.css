@@ -660,11 +660,11 @@ input:focus-visible {
 
 /* Compact rail: constrain the sidebar shell while Spotify controls the
    library row layout. */
-#Desktop_LeftSidebar_Id:has(.main-yourLibraryX-libraryContainer[aria-expanded="false"]) {
+#Desktop_LeftSidebar_Id:has(.main-yourLibraryX-headerIsCollapsed) {
   flex: 0 0 calc(var(--left-sidebar-width) * 1px) !important;
 }
 
-#Desktop_LeftSidebar_Id:has(.main-yourLibraryX-libraryContainer[aria-expanded="false"]) > nav {
+#Desktop_LeftSidebar_Id:has(.main-yourLibraryX-headerIsCollapsed) > nav {
   flex: 1 1 100% !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -672,28 +672,28 @@ input:focus-visible {
   overflow: hidden !important;
 }
 
-#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+#Desktop_LeftSidebar_Id .main-yourLibraryX-headerIsCollapsed
   .main-yourLibraryX-headerContent {
   justify-content: center;
 }
 
-#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer:has(.main-yourLibraryX-headerIsCollapsed)
   :is([data-encore-id="listRowTitle"], [data-encore-id="listRowSubtitle"]) {
   display: none !important;
 }
 
-#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer:has(.main-yourLibraryX-headerIsCollapsed)
   [class*="legacy-list-row__header" i]:not([class*="legacy-list-row__header-side" i]) {
   display: none !important;
 }
 
-#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer:has(.main-yourLibraryX-headerIsCollapsed)
   .main-yourLibraryX-listItem > [role="gridcell"] {
   width: 100% !important;
   min-width: 0 !important;
 }
 
-#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer:has(.main-yourLibraryX-headerIsCollapsed)
   .main-yourLibraryX-listItem [data-encore-id="listRow"] {
   display: flex !important;
   justify-content: center !important;
@@ -702,7 +702,7 @@ input:focus-visible {
   padding-inline: 0 !important;
 }
 
-#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer:has(.main-yourLibraryX-headerIsCollapsed)
   [class*="legacy-list-row__header-side" i] {
   flex: 0 0 48px !important;
   width: 48px !important;
