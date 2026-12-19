@@ -649,8 +649,17 @@ input:focus-visible {
   border-radius: var(--me3-shape-artwork-library) !important;
 }
 
-/* Compact rail: constrain the sidebar shell and hide the nonessential
-   Create action while Spotify controls the library row layout. */
+/* Spotify list rows paint a fallback cover color on the nested artwork
+   wrappers. Clear only the artwork stack so rounded image corners stay clean
+   without removing the row's selected or hover surface. */
+#Desktop_LeftSidebar_Id .main-yourLibraryX-listItem
+  :is([class*="legacy-list-row__header-side" i], [class*="legacy-list-row__header-side" i] div:has(img)) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Compact rail: constrain the sidebar shell while Spotify controls the
+   library row layout. */
 #Desktop_LeftSidebar_Id:has(.main-yourLibraryX-libraryContainer[aria-expanded="false"]) {
   flex: 0 0 calc(var(--left-sidebar-width) * 1px) !important;
 }
@@ -666,11 +675,6 @@ input:focus-visible {
 #Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
   .main-yourLibraryX-headerContent {
   justify-content: center;
-}
-
-#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
-  button[aria-label="Create" i] {
-  display: none !important;
 }
 
 #Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
