@@ -947,10 +947,18 @@ input:focus-visible {
   accent-color: var(--me3-mauve) !important;
 }
 
+/* Spotify renders a pointer-following tooltip anchor as a second slider
+   handle. It appears beside the real volume thumb on hover, so suppress only
+   that decorative anchor inside volume controls. */
+:is([data-testid="volume-bar"], .main-nowPlayingBar-volumeBar, .volume-bar, .playback-bar__volume-bar)
+  .progress-bar__slider[data-progress-tooltip-anchor="true"] {
+  display: none !important;
+}
+
 /* A responsive cap leaves space for transport and utility controls at every
    window width, rather than forcing the player bar to overlap. */
 [data-testid="volume-bar"] {
-  --me3-vol-basis: clamp(72px, 10vw, 132px);
+  --me3-vol-basis: clamp(80px, 12vw, 156px);
   flex: 0 1 var(--me3-vol-basis) !important;
   width: var(--me3-vol-basis) !important;
   max-width: var(--me3-vol-basis) !important;
@@ -959,11 +967,11 @@ input:focus-visible {
 }
 
 [data-testid="volume-bar"].volume-percentage-wrapper {
-  --me3-vol-basis: clamp(112px, 14vw, 180px);
+  --me3-vol-basis: clamp(120px, 15vw, 196px);
 }
 
 [data-testid="volume-bar"].volume-percentage-wrapper.inherit-flex {
-  --me3-vol-basis: clamp(72px, 10vw, 132px);
+  --me3-vol-basis: clamp(80px, 12vw, 156px);
 }
 
 .main-nowPlayingBar-volumeBar:not([data-testid="volume-bar"]) {
@@ -978,8 +986,8 @@ input:focus-visible {
 }
 
 @media (max-width: 760px) {
-  [data-testid="volume-bar"] { --me3-vol-basis: clamp(56px, 12vw, 88px); }
-  [data-testid="volume-bar"].volume-percentage-wrapper { --me3-vol-basis: clamp(92px, 16vw, 120px); }
+  [data-testid="volume-bar"] { --me3-vol-basis: clamp(64px, 13vw, 100px); }
+  [data-testid="volume-bar"].volume-percentage-wrapper { --me3-vol-basis: clamp(96px, 17vw, 132px); }
 }
 
 /* Optional "Volume Percentage" extension: sits right of the slider */
