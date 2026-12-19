@@ -124,26 +124,6 @@
     doc.addEventListener(type, () => { lastUserAction = performance.now(); }, true)
   );
 
-  const LIBRARY_COLLAPSED_CONTROL = [
-    '[aria-label*="Expand" i][aria-label*="Library" i]',
-    '[aria-label*="Your Library" i][aria-expanded="false"]',
-    '[data-testid*="expand" i][data-testid*="library" i]',
-  ].join(",");
-
-  function syncLibraryCollapsed() {
-    root.classList.toggle("me3-library-collapsed", !!$(LIBRARY_COLLAPSED_CONTROL));
-  }
-
-  doc.addEventListener(
-    "click",
-    (e) => {
-      if (e.target.closest && e.target.closest(LIBRARY_COLLAPSED_CONTROL)) {
-        setTimeout(syncLibraryCollapsed, 0);
-      }
-    },
-    true
-  );
-
   /* ------------------------------------------------------------------
      1. WAVY SEEK BAR
      ------------------------------------------------------------------ */
@@ -729,7 +709,6 @@
     applySpotify13RootAliases();
     watch(".Root__main-view", onMainMutations, initialiseMain);
     watch(".Root__now-playing-bar", playerPass);
-    syncLibraryCollapsed();
   }
 
   const ROOT_MARKER = "#main-view, [data-testid=\"now-playing-bar\"], #Desktop_LeftSidebar_Id, #global-nav-bar";

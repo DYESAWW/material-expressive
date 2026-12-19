@@ -115,8 +115,7 @@
 }
 
 .Root__globalNav,
-.Root__nav-bar,
-.main-yourLibraryX-libraryRootlist {
+.Root__nav-bar {
   color: var(--me3-text);
   background: var(--me3-mantle) !important;
   background-image: none !important;
@@ -342,10 +341,6 @@ button,
   border-radius: var(--me3-radius-medium) !important;
 }
 
-.main-yourLibraryX-libraryContainer {
-  border-radius: var(--me3-radius-large) !important;
-}
-
 button,
 [role="button"],
 .Button,
@@ -448,6 +443,34 @@ input:focus-visible {
   background: transparent !important;
 }
 
+/* Spotify 1.3 cards use hyphenated image classes and a fallback --card-color.
+   Clear every image wrapper so that color cannot appear in rounded corners. */
+.main-card-imageContainer,
+.main-card-imageContainer .main-cardImage-imageWrapper,
+.main-card-imageContainer .main-cardImage-imageWrapper > div {
+  background: transparent !important;
+  border-radius: var(--me3-shape-card-artwork) !important;
+  overflow: hidden !important;
+}
+
+.main-card-imageContainer img {
+  display: block;
+  border-radius: inherit !important;
+}
+
+/* Video previews use a separate thumbnail wrapper. Give it quieter corners
+   while still clipping its fallback surface. */
+[data-video-preview-card] > div:has(> img) {
+  background: transparent !important;
+  border-radius: var(--me3-radius-small) !important;
+  overflow: hidden !important;
+}
+
+[data-video-preview-card] > div:has(> img) > img {
+  display: block;
+  border-radius: inherit !important;
+}
+
 /* Header artwork keeps its playful tilt. */
 .main-entityHeader-image {
   border-radius: var(--me3-shape-artwork-feature) !important;
@@ -509,22 +532,6 @@ input:focus-visible {
   }
 }
 
-/* Preserve the existing left-library artwork treatment and row sizing. */
-.main-yourLibraryX-libraryItem img,
-.main-yourLibraryX-libraryItem [data-testid="cover-art-image"],
-.main-rootlist-rootlistItem img,
-.main-rootlist-rootlistItem [data-testid="cover-art-image"] {
-  border-radius: var(--me3-shape-artwork-library) !important;
-  transform: rotate(-3deg);
-}
-
-.main-yourLibraryX-libraryItem:hover img,
-.main-yourLibraryX-libraryItem:hover [data-testid="cover-art-image"],
-.main-rootlist-rootlistItem:hover img,
-.main-rootlist-rootlistItem:hover [data-testid="cover-art-image"] {
-  transform: rotate(0deg);
-}
-
 /* Keep every right-sidebar cover on the same compact M3 rounded-square shape.
    A proportional corner keeps the 48px list thumbnails visually identical to
    the large Now Playing cover instead of making the thumbnails look rounder. */
@@ -540,7 +547,7 @@ input:focus-visible {
 }
 
 /* ---------------------------------------------------------------------
-   7. Player bar: one surface, straight artwork
+   7. Player bar: a rounded tonal surface, straight artwork
    --------------------------------------------------------------------- */
 
 .Root__now-playing-bar {
@@ -569,6 +576,133 @@ input:focus-visible {
 .main-nowPlayingBar-center,
 .main-nowPlayingBar-right {
   align-items: center;
+}
+
+/* ---------------------------------------------------------------------
+   Library sidebar
+   One surface, one header row, one scroll host. Do not alter Spotify's
+   virtualized list geometry; only its visible header and row contents.
+   --------------------------------------------------------------------- */
+#Desktop_LeftSidebar_Id > nav {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--me3-text);
+  background: var(--me3-mantle) !important;
+  border-radius: var(--me3-radius-large) !important;
+}
+
+#Desktop_LeftSidebar_Id {
+  box-sizing: border-box !important;
+  flex: 0 0 calc(var(--left-sidebar-width) * 1px) !important;
+  width: calc(var(--left-sidebar-width) * 1px) !important;
+  min-width: calc(var(--left-sidebar-width) * 1px) !important;
+  max-width: calc(var(--left-sidebar-width) * 1px) !important;
+}
+
+/* Hide the sidebar's OverlayScrollbars and native bars while retaining the
+   scrollable viewport and its mouse, wheel, and keyboard behavior. */
+#Desktop_LeftSidebar_Id .os-scrollbar,
+#Desktop_LeftSidebar_Id *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryRootlist {
+  min-width: 0;
+  background: transparent !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header {
+  padding: 8px 10px;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-headerContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#Desktop_LeftSidebar_Id button[aria-label="Create" i] {
+  flex: 0 0 32px;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: var(--me3-radius-pill) !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-listItem {
+  border-radius: var(--me3-radius-small) !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-listItem :is(img, [data-testid="cover-art-image"]) {
+  display: block;
+  border-radius: var(--me3-shape-artwork-library) !important;
+}
+
+/* Compact rail: constrain the sidebar shell and hide the nonessential
+   Create action while Spotify controls the library row layout. */
+#Desktop_LeftSidebar_Id:has(.main-yourLibraryX-libraryContainer[aria-expanded="false"]) {
+  flex: 0 0 calc(var(--left-sidebar-width) * 1px) !important;
+}
+
+#Desktop_LeftSidebar_Id:has(.main-yourLibraryX-libraryContainer[aria-expanded="false"]) > nav {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+  .main-yourLibraryX-headerContent {
+  justify-content: center;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+  button[aria-label="Create" i] {
+  display: none !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+  :is([data-encore-id="listRowTitle"], [data-encore-id="listRowSubtitle"]) {
+  display: none !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+  [class*="legacy-list-row__header" i]:not([class*="legacy-list-row__header-side" i]) {
+  display: none !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+  .main-yourLibraryX-listItem > [role="gridcell"] {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+  .main-yourLibraryX-listItem [data-encore-id="listRow"] {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding-inline: 0 !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer[aria-expanded="false"]
+  [class*="legacy-list-row__header-side" i] {
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  margin: 0 auto !important;
 }
 
 /* Cover art: a fixed 56px Material shape centred in the bar. */
@@ -1894,6 +2028,27 @@ button[aria-label="Add to playlist" i][aria-checked] > * {
   background-image: none !important;
 }
 
+/* Keep the live device label out of the generic toast palette above. */
+.Root__now-playing-bar [aria-live="polite"],
+.Root__now-playing-bar [aria-live="polite"] * {
+  color: var(--me3-mauve) !important;
+}
+
+/* The Connect notice is the second now-playing container: unlike the primary
+   control layer, it has no data-npb-layer marker and directly owns the live
+   label. Preserve its full width; only make that strip vertically compact. */
+.Root__now-playing-bar .main-nowPlayingBar-container.main-nowPlayingBar-nowPlayingBar:not([data-npb-layer]):has(> button [aria-live="polite"]) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px !important;
+  padding: 2px 12px !important;
+  color: var(--me3-mauve) !important;
+}
+
 .notistack-MuiContent-error,
 .notistack-Snackbar [data-variant="error"],
 .notistack-Snackbar :is(.notistack-MuiContent-error, [data-variant="error"]) :is(.BoxComponent-box-elevated, [class*="BoxComponent"]),
@@ -1955,19 +2110,8 @@ button[aria-label="Add to playlist" i][aria-checked] > * {
   background: var(--me3-mauve) !important;
 }
 
-.os-scrollbar-horizontal,
-.os-scrollbar.os-scrollbar-horizontal {
-  display: none !important;
-}
-
 *::-webkit-scrollbar:vertical {
   width: 14px !important;
-}
-
-*::-webkit-scrollbar:horizontal {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
 }
 
 *::-webkit-scrollbar-track,
@@ -1995,47 +2139,6 @@ button[aria-label="Add to playlist" i][aria-checked] > * {
 }
 
 *::-webkit-scrollbar-corner { background: transparent; }
-
-/* The theme script writes this class when the library is folded. Keeping the
-   state on <html> avoids a document-wide :has() invalidation on Home updates. */
-html.me3-library-collapsed :is(.main-yourLibraryX-libraryRootlist, .main-yourLibraryX-libraryContainer) .os-scrollbar {
-  display: none !important;
-}
-
-html.me3-library-collapsed :is(.main-yourLibraryX-libraryRootlist, .main-yourLibraryX-libraryContainer, :is(.main-yourLibraryX-libraryRootlist, .main-yourLibraryX-libraryContainer) *) {
-  scrollbar-width: none !important;
-}
-
-html.me3-library-collapsed :is(.main-yourLibraryX-libraryRootlist, .main-yourLibraryX-libraryContainer, :is(.main-yourLibraryX-libraryRootlist, .main-yourLibraryX-libraryContainer) *)::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-
-/* Carousels and chip rows scroll sideways, but never draw a bar */
-:is(
-  .x-carousel-carousel,
-  .search-searchCategory-carousel,
-  .main-home-filterChipsContainer,
-  .main-shelf-shelf,
-  .main-gridContainer-gridContainer,
-  [data-me3-shelf],
-  [data-testid*="carousel" i]
-) {
-  scrollbar-width: none !important;
-}
-
-:is(
-  .x-carousel-carousel,
-  .search-searchCategory-carousel,
-  .main-home-filterChipsContainer,
-  .main-shelf-shelf,
-  .main-gridContainer-gridContainer,
-  [data-me3-shelf],
-  [data-testid*="carousel" i]
-)::-webkit-scrollbar {
-  display: none !important;
-}
 
 /* ---------------------------------------------------------------------
    14. Misc
